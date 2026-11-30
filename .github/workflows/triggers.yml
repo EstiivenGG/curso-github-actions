@@ -1,9 +1,14 @@
 name: hola triggers
 on:
   schedule:
-    - cron: "0 0 * * *" # every day at midnight
-  push: # mi orden de triggers.yml (sapos)
-  pull_request: # aca para encontrar si todo esta bien para entrar a la rama princiapl sin generarnos daños a la estructura logica
+    - cron: "0 6 * * *" # every day at 6 AM
+      timezone: "America/Bogota"
+  push:
+    branches:
+      - aprendiento-github-actions # mi orden de triggers.yml (sapos)
+  pull_request:
+    types: [opened, synchronize, reopened]
+    # aca para encontrar si todo esta bien para entrar a la rama princiapl sin generarnos daños a la estructura logica
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -12,4 +17,4 @@ jobs:
         uses: actions/checkout@v5
 
       - name: run pull request
-        run: echo ${{ github.event_name }}S
+        run: echo ${{ github.event_name }} # aca para ver si todo esta bien para entrar a la rama princiapl sin generarnos daños a la estructura logica
