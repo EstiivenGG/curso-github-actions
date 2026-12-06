@@ -1,0 +1,18 @@
+name: variables
+run-name: ¡Estoy aprendiendo variables!
+
+on: 
+  push:
+  workflow_dispatch:
+
+env:
+  secret: guardar secreto #← variable de nivel workflow
+
+jobs:
+  SaveSecret:
+    runs-on: ubuntu-latest
+    env:
+      token: 1141564456421324654564321 #← variable de nivel trabajo
+    steps:
+      - name: token
+        run: echo "Hola $token" #← variable de nivel trabajo

@@ -1,0 +1,14 @@
+name: contextos
+run-name: ¡Estoy aprendiendo contextos!
+on: push
+jobs:
+  check-main:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Desplegando en la rama $GITHUB_REF"
+  NoEsMain:
+    if: ${{ github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No es la rama main, no se puede desplegar"

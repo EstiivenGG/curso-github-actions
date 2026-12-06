@@ -1,0 +1,27 @@
+name: Expressiones
+run-name: ¡Estoy aprendiendo Expresiones!
+on:
+  workflow_dispatch:
+    inputs:
+      edad:
+        description: "Ingrese su edad"
+        required: true
+        default: 18
+        type: number
+      nombre:
+        description: "ingrese su nombre"
+        default: "Juan"
+        type: string
+jobs:
+  mayor:
+    if: ${{ github.event.inputs.edad >= 18 }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: correr script
+        run: echo "Hola ${{ github.event.inputs.nombre }}, eres mayor de edad"
+  menor:
+    if: ${{ github.event.inputs.edad < 18 }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: correr script
+        run: echo "Hola ${{ github.event.inputs.nombre }}, No eres mayor de edad"
