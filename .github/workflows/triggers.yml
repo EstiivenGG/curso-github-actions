@@ -8,6 +8,7 @@ on:
       - aprendiento-github-actions # mi orden de triggers.yml (sapos)
   pull_request:
     types: [opened, synchronize, reopened]
+
     # aca para encontrar si todo esta bien para entrar a la rama princiapl sin generarnos daños a la estructura logica
 jobs:
   check:
